@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaffehaus | Menú Digital by KoaLink</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-light sticky-top mb-4 bg-white shadow-sm">
+        <div class="container justify-content-center">
+            <span class="navbar-brand text-uppercase">Kaffehaus</span>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="search-container">
+            <div class="input-group shadow-sm">
+                <span class="input-group-text bg-white border-end-0">🔍</span>
+                <input type="text" id="searchInput" class="form-control border-start-0 ps-0" placeholder="¿Qué vas a pedir hoy?">
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between overflow-auto mb-5 pb-2 text-center" id="categoryFilters">
+            <div class="category-item px-2 active-filter" data-filter="all">
+                <svg class="category-svg" viewBox="0 0 24 24"><path d="M12,2L4.5,20.29L5.21,21L12,18L18.79,21L19.5,20.29L12,2Z"/></svg>
+                <small class="d-block">Destacados</small>
+            </div>
+            <div class="category-item px-2" data-filter="cafeteria">
+                <svg class="category-svg" viewBox="0 0 24 24"><path d="M2,21H20V19H2V21M20,8H18V5H20V8M20,3H4V13A4,4 0 0,0 8,17H14A4,4 0 0,0 8,17H14A4,4 0 0,0 18,13V10H20A2,2 0 0,0 22,8V5A2,2 0 0,0 20,3Z"/></svg>
+                <small class="d-block">Cafetería</small>
+            </div>
+            <div class="category-item px-2" data-filter="pasteleria">
+                <svg class="category-svg" viewBox="0 0 24 24"><path d="M12,15A2,2 0 0,1 14,17A2,2 0 0,1 12,19A2,2 0 0,1 10,17A2,2 0 0,1 12,15M18,6H15V3L12,6L9,3V6H6C4.89,6 4,6.89 4,8V11H20V8C20,6.89 19.11,6 18,6M4,13V19A2,2 0 0,0 6,21H18A2,2 0 0,0 20,19V13H4Z"/></svg>
+                <small class="d-block">Pastelería</small>
+            </div>
+            <div class="category-item px-2" data-filter="salados">
+                <svg class="category-svg" viewBox="0 0 24 24"><path d="M11,19H13V15H11V19M7,19H9V11H7V19M15,19H17V11H15V19M3,19H5V11A2,2 0 0,1 7,9H17A2,2 0 0,1 19,11V19H21V21H3V19M12,2L5.5,9H18.5L12,2Z"/></svg>
+                <small class="d-block">Salados</small>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5" id="productGrid"></div>
+    </main>
+
+    <div id="cart-btn" class="position-fixed bottom-0 end-0 m-4 shadow-lg" style="z-index: 1050; display: none;">
+        <button class="btn btn-lg rounded-pill px-4 py-3" style="background-color: var(--terracotta); color: white;" data-bs-toggle="modal" data-bs-target="#cartModal">
+            🛒 <span id="cart-count" class="badge bg-white text-dark ms-2">0</span> Ver Pedido
+        </button>
+    </div>
+
+    <div class="modal fade" id="cartModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0" style="border-radius: 20px;">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold">Mi Pedido</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cart-items-list" class="mb-3"></div>
+                    
+                    <div class="p-3 rounded-4 bg-light mb-3">
+                        <p class="small fw-bold mb-2">¿Cómo prefieres tu pedido?</p>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="opcionServicio" id="servir" value="Para servir" checked>
+                            <label class="form-check-label small" for="servir">☕ Para servir en el local</label>
+                        </div>
+                        <div class="form-check mt-2">
+                            <input class="form-check-input" type="radio" name="opcionServicio" id="llevar" value="Para llevar">
+                            <label class="form-check-label small" for="llevar">🥡 Para llevar</label>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between fw-bold fs-5 px-1 mb-2">
+                        <span>Total:</span>
+                        <span id="cart-total">$0</span>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 d-flex justify-content-between">
+                    <button class="btn btn-link text-muted small p-0" onclick="vaciarCarrito()">Limpiar carrito</button>
+                    <div>
+                        <button class="btn btn-light rounded-pill px-4 me-2" data-bs-dismiss="modal">Cerrar</button>
+                        <button class="btn rounded-pill px-4" style="background-color: var(--sage-green); color: white;" onclick="enviarPedido()">
+                            Confirmar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="py-5 text-center bg-white border-top">
+        <p class="small text-muted mb-1">Kaffehaus & Co. - Labranza</p>
+        <p class="small text-muted">Desarrollado por <strong>KoaLink</strong> - TuplaTech</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

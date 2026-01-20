@@ -1,0 +1,37 @@
+:root {
+    --sage-green: #88a297;
+    --terracotta: #e45d3f;
+    --off-white: #f8f6f2;
+    --charcoal: #333333;
+}
+
+body { background-color: var(--off-white); font-family: 'Montserrat', sans-serif; color: var(--charcoal); }
+h1, .navbar-brand { font-family: 'Playfair Display', serif; color: var(--sage-green) !important; font-weight: 700; }
+
+.search-container { max-width: 600px; margin: 0 auto 2rem; }
+
+/* Categorías */
+.category-item { cursor: pointer; min-width: 85px; opacity: 0.6; transition: 0.3s; }
+.category-svg { width: 32px; height: 32px; fill: var(--sage-green); margin-bottom: 5px; }
+.active-filter { opacity: 1; border-bottom: 3px solid var(--terracotta); }
+.active-filter .category-svg { fill: var(--terracotta); transform: scale(1.1); }
+.active-filter small { color: var(--terracotta); font-weight: 700; }
+
+/* Tarjetas */
+.product-card { border: none; border-radius: 15px; background-color: white; transition: transform 0.3s; overflow: hidden; }
+.product-card:hover { transform: translateY(-5px); }
+.product-img { width: 85px; height: 85px; object-fit: cover; border-radius: 12px; background-color: #f0f0f0; }
+.price-tag { color: var(--terracotta); font-weight: 700; }
+
+/* Animación del Carrito */
+.cart-pop { animation: cartBounce 0.4s ease forwards; }
+
+@keyframes cartBounce {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); box-shadow: 0 0 20px rgba(228, 93, 63, 0.4); }
+    100% { transform: scale(1); }
+}
+
+/* Scrollbar invisible */
+#categoryFilters::-webkit-scrollbar { display: none; }
+#categoryFilters { -ms-overflow-style: none; scrollbar-width: none; }
